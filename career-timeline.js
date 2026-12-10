@@ -4,6 +4,9 @@
 
   document.querySelectorAll('.career-event').forEach(event => {
     const card = event.querySelector('summary');
+    card.setAttribute('aria-label', [card.querySelector('h4').textContent,
+      card.querySelector('.career-organization').textContent,
+      card.querySelector('.career-dates').textContent, 'View details'].join(', '));
     card.setAttribute('aria-haspopup', 'dialog');
     card.setAttribute('aria-controls', dialog.id);
     card.addEventListener('click', click => {
